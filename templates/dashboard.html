@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <h2>Welcome, {{ current_user.username }}</h2>
+    <div class="stats">
+        <div class="stat-card total">
+            <h3>{{ total }}</h3>
+            <p>Total Tasks</p>
+        </div>
+        <div class="stat-card completed">
+            <h3>{{ completed }}</h3>
+            <p>Completed</p>
+        </div>
+        <div class="stat-card pending">
+            <h3>{{ pending }}</h3>
+            <p>Pending</p>
+        </div>
+    </div>
+    <a href="{{ url_for('tasks_page') }}" class="btn">Go to Tasks</a>
+</div>
+{% endblock %}

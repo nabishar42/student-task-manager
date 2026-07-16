@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+<div class="tasks-page">
+    <h2>Manage Tasks</h2>
+
+    <form method="GET" action="{{ url_for('tasks_page') }}" class="search-form">
+        <input type="text" name="search" placeholder="Search Task" value="{{ search }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    <h3>Add New Task</h3>
+    <form method="POST" action="{{ url_for('create_task') }}" class="task-form">
+        <input type="text" name="title" placeholder="Task Title" required>
+        <textarea name="description" placeholder="Task Description"></textarea>
+        <select name="category">
+            <option value="General">General</option>
+            <option value="Study">Study</option>
+            <option value="Assignment">Assignment</option>
+            <option value="Exam">Exam</option>
+            <option value="Personal">Personal</option>
+        </select>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <hr>
+
+    <h3>Your Tasks</h3>
+    <div class="task-list">
+        {% for task in tasks %}
+        <div class="task-card {{ 'completed' if task.status == 'Completed' else '' }}">
+            <h4>{{ task.title }}</h4>
+            <p>{{ task.description }}</p>
+            <span class="category">{{ task.category }}</span>
+            <span class="status">{{ task.status }}</span>
+
+            <form method="POST" action="{{ url_for('update_task', task_id=task.id) }}" class="inline-form">
+                <select name="status" onchange="this.form.submit()">
+                    <option value="Pending" {{ 'selected' if task.status == 'Pending' }}>Pending</option>
+                    <option value="Completed" {{ 'selected' if task.status == 'Completed' }}>Completed</option>
+                </select>
+            </form>
+
+            <form method="POST" action="{{ url_for('delete_task', task_id=task.id) }}" class="inline-form">
+                <button type="submit" class="delete-btn">Delete</button>
+            </form>
+        </div>
+        {% else %}
+        <p>No tasks found.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
