@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+<h2>My Tasks</h2>
+
+<form method="GET" action="{{ url_for('tasks') }}" class="filter-form">
+    <input type="text" name="search" placeholder="Search tasks..." value="{{ search_query }}">
+    <select name="category">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+            <option value="{{ cat[0] }}" {% if category_filter == cat[0] %}selected{% endif %}>{{ cat[0] }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn">Filter</button>
+</form>
+
+<div class="form-card">
+    <h3>Add New Task</h3>
+    <form method="POST" action="{{ url_for('add_task') }}">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description"></textarea>
+
+        <label for="category">Category</label>
+        <input type="text" id="category" name="category" placeholder="e.g. Homework, Exam">
+
+        <button type="submit" class="btn">Add Task</button>
+    </form>
+</div>
+
+<div class="task-list">
+    {% if tasks %}
+        {% for task in tasks %}
+            <div class="task-item {% if task.completed %}completed{% endif %}">
+                <div class="task-info">
+                    <h4>{{ task.title }}</h4>
+                    <p>{{ task.description }}</p>
+                    <span class="category-tag">{{ task.category }}</span>
+                    <span class="status-tag">{{ 'Completed' if task.completed else 'Pending' }}</span>
+                </div>
+                <div class="task-actions">
+                    <a href="{{ url_for('toggle_task', task_id=task.id) }}" class="btn small">
+                        {{ 'Mark Pending' if task.completed else 'Mark Done' }}
+                    </a>
+                    <a href="{{ url_for('edit_task', task_id=task.id) }}" class="btn small">Edit</a>
+                    <a href="{{ url_for('delete_task', task_id=task.id) }}" class="btn small danger"
+                       onclick="return confirm('Delete this task?');">Delete</a>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No tasks found.</p>
+    {% endif %}
+</div>
+{% endblock %}
